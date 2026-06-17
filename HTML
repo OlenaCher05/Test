@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин одягу на вагу</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        /* Шапка з кошиком / коробкою */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            background: #fff;
+            padding: 15px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .box-container {
+            position: relative;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .box-counter {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #e74c3c;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 50%;
+        }
+
+        /* Сітка товарів 2 на 3 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr); /* Адаптивність для мобільних */
+            }
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .weight-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .buy-btn:hover {
+            background: #27ae60;
+        }
+
+        /* Анімація машинки, яка забирає товар */
+        .truck-animator {
+            position: fixed;
+            font-size: 2.5rem;
+            z-index: 9999;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Гурт Одягу в Мішках</h1>
+        <p>Обирайте вагу та додавайте у вашу коробку замовлень</p>
+    </header>
+
+    <div class="top-bar">
+        <h2>Каталог товарів</h2>
+        <div class="box-container" id="cart-box">
+            📦 <span class="box-counter" id="cart-count">0</span>
+        </div>
+    </div>
+
+    <div class="grid-container">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1543269664-76bc3997d9ea?w=400&auto=format&fit=crop&q=60" alt="Мішок одягу" class="product-img">
+            <div class="weight-badge">10 kg</div>
+            <button class="buy-btn" onclick="animateToBox(this)">Забрати в коробку</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1574634534894-89d7576c8259?w=400&auto=format&fit=crop&q=60" alt="Мішок одягу" class="product-img">
+            <div class="weight-badge">20 kg</div>
+            <button class="buy-btn" onclick="animateToBox(this)">Забрати в коробку</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1520004434532-668416a08753?w=400&auto=format&fit=crop&q=60" alt="Мішок одягу" class="product-img">
+            <div class="weight-badge">30 kg</div>
+            <button class="buy-btn" onclick="animateToBox(this)">Забрати в коробку</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&auto=format&fit=crop&q=60" alt="Мішок одягу" class="product-img">
+            <div class="weight-badge">40 kg</div>
+            <button class="buy-btn" onclick="animateToBox(this)">Забрати в коробку</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1479064555552-3ef4979f8908?w=400&auto=format&fit=crop&q=60" alt="Мішок одягу" class="product-img">
+            <div class="weight-badge">50 kg</div>
+            <button class="buy-btn" onclick="animateToBox(this)">Забрати в коробку</button>
+        </div>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=400&auto=format&fit=crop&q=60" alt="Мішок одягу" class="product-img">
+            <div class="weight-badge">100 kg</div>
+            <button class="buy-btn" onclick="animateToBox(this)">Забрати в коробку</button>
+        </div>
+    </div>
+
+    <div class="truck-animator" id="truck">🚚</div>
+
+    <script>
+        let itemsCount = 0;
+
+        function animateToBox(button) {
+            const truck = document.getElementById('truck');
+            const cartBox = document.getElementById('cart-box');
+            
+            // Отримуємо координати кнопки та коробки
+            const buttonRect = button.getBoundingClientRect();
+            const boxRect = cartBox.getBoundingClientRect();
+
+            // Початкова позиція машинки (біля картки товару)
+            truck.style.left = `${buttonRect.left + (buttonRect.width / 2) - 20}px`;
+            truck.style.top = `${buttonRect.top - 30}px`;
+            truck.style.opacity = '1';
+            truck.style.transform = 'scale(1.2)';
+
+            // Запуск руху до коробки з невеликою затримкою
+            setTimeout(() => {
+                truck.style.left = `${boxRect.left}px`;
+                truck.style.top = `${boxRect.top}px`;
+                truck.style.transform = 'scale(0.8)';
+            }, 50);
+
+            // Коли машинка «доїхала»
+            setTimeout(() => {
+                truck.style.opacity = '0';
+                itemsCount++;
+                document.getElementById('cart-count').innerText = itemsCount;
+                
+                // Ефект «погойдування» коробки при отриманні товару
+                cartBox.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartBox.style.transform = 'scale(1)';
+                }, 200);
+
+            }, 850); // Час має збігатися з CSS transition (0.8s)
+        }
+    </script>
+</body>
+</html>
